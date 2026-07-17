@@ -1,0 +1,40 @@
+/* Tuned for a LIGHT theme: a blue gradient text with a brighter sheen sweeping
+   across it. On dark themes React Bits uses a white sheen; here the base is the
+   accent blue so it stays readable on the pale background. */
+.shiny-text {
+  color: var(--accent);
+  background: linear-gradient(
+    120deg,
+    var(--accent) 0%,
+    var(--accent) 35%,
+    #b7dbff 50%,
+    var(--accent) 65%,
+    var(--accent) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+.shiny-text.disabled {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text {
+    animation: none;
+  }
+}
