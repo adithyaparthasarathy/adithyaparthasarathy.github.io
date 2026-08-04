@@ -39,8 +39,8 @@ export const scenes = [
   },
   {
     id: 'ai4all', type: 'show', index: '05', kicker: 'STANFORD AI4ALL · NLP', side: 'right',
-    images: ['img/ai4all-2.jpg', 'img/ai4all-1.jpg'],
-    focus: ['center 30%', 'center 35%'],
+    images: ['img/ai4all-2.jpg', 'img/ai4all-3.jpg', 'img/ai4all-1.jpg'],
+    focus: ['center 30%', 'center 45%', 'center 35%'],
     title: 'Stanford\nAI4ALL.',
     body:
       "This summer I got into Stanford's AI4ALL, a selective program that brings high schoolers onto campus to work on real AI research. I was on the NLP track, learning from Stanford researchers and grad students who do this for a living. The biggest thing I took away was how real research actually gets done — going from a vague question and messy data to something you can stand behind. Easily one of the best things I've done.",
