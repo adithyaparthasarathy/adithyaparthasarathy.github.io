@@ -13,15 +13,15 @@ export const profile = {
     "I'm a sophomore at Redmond High. I work on aerodynamics and NLP — I built a wind tunnel in my garage to test flow-control ideas, and I train language models on messy real-world data. I got into Stanford's AI4ALL for NLP this summer.",
 }
 
-export const NIGHT_START = 0.72
-export const NIGHT_FULL = 0.83
+export const NIGHT_START = 0.80
+export const NIGHT_FULL = 0.90
 
 export const scenes = [
   {
     id: 'about', type: 'text', index: '02', kicker: 'ABOUT',
     title: 'A bit about\nwhat I do.',
     body:
-      "I mostly work on aerodynamics and machine learning. I like projects where I have to actually build the thing and test it, not just read about it — that's why I ended up running my own wind tunnel and training models on real data instead of clean textbook sets. This summer I got into Stanford's AI4ALL program for NLP.",
+      "I mostly work on aerodynamics and machine learning. I like projects where I have to actually build the thing and test it, not just read about it — that's why I ended up running my own wind tunnel and training models on real data instead of clean textbook sets.",
   },
   {
     id: 'sja', type: 'show', index: '03', kicker: 'WSSEF · 1ST PLACE', side: 'left',
@@ -38,7 +38,14 @@ export const scenes = [
     specs: ['bert-base-uncased', 'PyTorch', 'Qwen relabeling', 'Hard-negative sampling', 'Threshold sweep'],
   },
   {
-    id: 'vex', type: 'show', index: '05', kicker: 'VEX IQ · STATE CHAMPION', side: 'right',
+    id: 'ai4all', type: 'text', index: '05', kicker: 'STANFORD AI4ALL · NLP',
+    title: 'Stanford\nAI4ALL.',
+    body:
+      "This summer I got into Stanford's AI4ALL, a selective program that brings high schoolers onto campus to work on real AI research. I was on the NLP track, learning from Stanford researchers and grad students who do this for a living. The biggest thing I took away was how real research actually gets done — going from a vague question and messy data to something you can stand behind. Easily one of the best things I've done.",
+    specs: ['Stanford', 'NLP track', 'Mentored research', 'Summer 2026'],
+  },
+  {
+    id: 'vex', type: 'show', index: '06', kicker: 'VEX IQ · STATE CHAMPION', side: 'right',
     images: ['img/vex-1.jpg', 'img/vex-2.jpg', 'img/vex-3.jpg', 'img/vex-4.jpg'],
     focus: ['center 12%'], // vex-1 framed higher so your face isn't cropped; rest use the default
     title: 'Robotics, and\n40+ awards.',
@@ -46,7 +53,7 @@ export const scenes = [
       "I've done VEX IQ robotics since 5th grade. My team won Washington State, placed 3rd at the VEX IQ World Championship one year and 4th the next, and picked up 40+ awards along the way — Skills, Teamwork, Inspire, Innovate, Excellence, and Design. I still help out at events when I can.",
   },
   {
-    id: 'chemist', type: 'show', index: '06', kicker: 'YOU BE THE CHEMIST', side: 'left',
+    id: 'chemist', type: 'show', index: '07', kicker: 'YOU BE THE CHEMIST', side: 'left',
     images: [], // add photos here once you have them: 'img/chemist-1.jpg', ...
     video: '5x4H78lsdbE', // YouTube video id
     videoThumb: 'img/you-be-the-chemist-logo.png',
@@ -55,11 +62,11 @@ export const scenes = [
       "I won the You Be The Chemist Challenge at the state level. My project was on landslide prevention. It was the first time I really got into taking a science question and testing it myself instead of just answering it on paper.",
   },
   {
-    id: 'awards', type: 'awards', index: '07', kicker: 'ALSO', night: true,
+    id: 'awards', type: 'awards', index: '08', kicker: 'ALSO', night: true,
     title: 'A few more\nfor the log.',
   },
   {
-    id: 'contact', type: 'contact', index: '08', kicker: 'CONTACT', night: true,
+    id: 'contact', type: 'contact', index: '09', kicker: 'CONTACT', night: true,
     title: "Let's talk.",
     body: "Email is the best way to reach me. I'm open to research, internships, and good problems.",
   },
@@ -68,7 +75,6 @@ export const scenes = [
 // remaining awards for the (dark) summary scene
 export const honors = [
   { org: 'CSRSEF', award: 'Special Award', note: 'Regional science & engineering fair' },
-  { org: 'STANFORD AI4ALL', award: 'NLP Track · 2026', note: 'Residential program' },
   { org: 'TAMIL SCHOOL', award: 'Volunteer', note: 'Most Sundays' },
 ]
 
@@ -98,11 +104,12 @@ export const cameraPath = [
 // (bigger/smaller). Sides alternate so it sweeps back and forth.
 export const planePath = [
   { at: 0.0, pos: [0.0, 0.0, 0.0] }, // hero — centered
-  { at: 0.14, pos: [-1.7, 0.15, -0.5] }, // about — ease LEFT
-  { at: 0.28, pos: [1.6, -0.1, 0.7] }, // sja — swing RIGHT, a touch closer
-  { at: 0.42, pos: [-1.8, 0.2, -0.5] }, // bert — back to LEFT
-  { at: 0.56, pos: [1.7, -0.05, 0.8] }, // vex — RIGHT again, closer
-  { at: 0.70, pos: [-1.5, 0.15, -0.3] }, // chemist — LEFT
-  { at: 0.84, pos: [0.9, 0.25, 0.2] }, // awards — settle right-of-center (night)
+  { at: 0.125, pos: [-1.7, 0.15, -0.5] }, // about — ease LEFT
+  { at: 0.25, pos: [1.6, -0.1, 0.7] }, // sja — swing RIGHT, a touch closer
+  { at: 0.375, pos: [-1.8, 0.2, -0.5] }, // bert — back to LEFT
+  { at: 0.5, pos: [1.7, -0.05, 0.8] }, // ai4all — RIGHT, closer
+  { at: 0.625, pos: [-1.6, 0.15, -0.3] }, // vex — LEFT
+  { at: 0.75, pos: [1.5, 0.1, 0.4] }, // chemist — RIGHT
+  { at: 0.875, pos: [-1.1, 0.3, 0.1] }, // awards — settle left-of-center (night)
   { at: 1.0, pos: [0.0, 0.05, -1.2] }, // contact — center, ease back
 ]
