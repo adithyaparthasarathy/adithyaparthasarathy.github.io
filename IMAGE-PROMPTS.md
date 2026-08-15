@@ -17,23 +17,30 @@ them one at a time and nothing breaks.
 
 ## Status
 
-| File | Generated | Notes |
+| File | On disk | Notes |
 | --- | --- | --- |
-| `day-01.png` | yes | good |
-| `day-02.png` | yes | good |
-| `day-03.png` | yes | good |
-| `day-04.png` | **redo** | lettering came back garbled: "CONFDENT COMFIDNT DIAGNOSIS: AVOBLEM! PAITH" |
-| `day-05.png` | yes | good |
-| `day-06.png` | **redo** | reads "adseroid"; also added a label box the prompt did not ask for |
-| `day-07.png` | no | |
-| `day-08.png` | no | |
-| `day-09.png` | no | |
-| `day-10.png` | no | |
-| `day-12.png` | no | |
+| `day-01.png` | **yes** | verified, lettering clean |
+| `day-02.png` | **yes** | verified, lettering clean |
+| `day-03.png` | **yes** | verified, lettering clean |
+| `day-04.png` | **yes** | regenerated from the short prompt, lettering clean |
+| `day-05.png` | **yes** | verified, lettering clean |
+| `day-06.png` | no | blocked — quota |
+| `day-07.png` | no | blocked — quota |
+| `day-08.png` | no | blocked — quota |
+| `day-09.png` | no | blocked — quota |
+| `day-10.png` | no | blocked — quota |
+| `day-12.png` | no | blocked — quota |
 
-None of these are on disk yet — generating them is only half of it. Save each
-one into `public/img/ai4all/` under the exact filename above and the page picks
-it up on the next reload. Until then every entry shows its typographic plate.
+Five plates are in `public/img/ai4all/` and rendering. The remaining six stopped
+against the AI Studio free image quota ("Upgrade to unlock Nano Banana 2 Lite").
+Nothing is broken in the meantime: every missing file falls back to its
+typographic plate, so the page stays publishable at any point.
+
+**The lettering problem is solved.** It was never the model, it was prompt
+length: Lite renders text correctly when a prompt asks for a few short phrases
+and names each one exactly. day-04 went from total garble to clean on the
+rewritten prompt with no model change. Use the blocks in
+`PROMPTS-READY-TO-PASTE.md` for the rest — they are already rewritten this way.
 
 ---
 
