@@ -15,6 +15,28 @@ them one at a time and nothing breaks.
 
 ---
 
+## Status
+
+| File | Generated | Notes |
+| --- | --- | --- |
+| `day-01.png` | yes | good |
+| `day-02.png` | yes | good |
+| `day-03.png` | yes | good |
+| `day-04.png` | **redo** | lettering came back garbled: "CONFDENT COMFIDNT DIAGNOSIS: AVOBLEM! PAITH" |
+| `day-05.png` | yes | good |
+| `day-06.png` | **redo** | reads "adseroid"; also added a label box the prompt did not ask for |
+| `day-07.png` | no | |
+| `day-08.png` | no | |
+| `day-09.png` | no | |
+| `day-10.png` | no | |
+| `day-12.png` | no | |
+
+None of these are on disk yet — generating them is only half of it. Save each
+one into `public/img/ai4all/` under the exact filename above and the page picks
+it up on the next reload. Until then every entry shows its typographic plate.
+
+---
+
 ## Style preamble
 
 Paste this block **above every prompt**. It is what keeps the eleven plates

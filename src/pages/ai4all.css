@@ -35,10 +35,27 @@
 /* ---- page shell ---- */
 .j-page { position: relative; z-index: 2; padding: 0 var(--pad) 0; }
 
+/* The HUD's altimeter tape is fixed to the right edge and only hides at 720px.
+   Above that, reserve its full width (34px offset + track + readout) so body
+   copy never runs underneath it. The journal's blocks are `margin: 0 auto`
+   inside this box, so they sit a little left of centre on wide screens, which
+   reads as deliberate against the instrument furniture on the right. */
+@media (min-width: 721px) {
+  .j-page { padding-right: calc(var(--pad) + 152px); }
+}
+
+/* The plane flies behind a page of body copy here, not behind a hero, so the
+   canvas sits back further than it does on the homepage. AI4ALL.jsx drives the
+   exact value per frame; this is the value it starts at. */
+.canvas-layer--journal { opacity: 0.62; }
+
 /* ---- masthead ---- */
 .j-masthead {
   min-height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  gap: clamp(30px, 5vw, 76px);
+  align-items: center;
   /* top pad must clear the fixed .pagenav on short viewports, where the
      vertically-centred content would otherwise ride up underneath it */
   padding: clamp(112px, 18vh, 220px) 0 12vh;
@@ -47,7 +64,7 @@
 .j-title {
   margin: 0; font-weight: 800; text-transform: uppercase;
   line-height: 0.82; letter-spacing: -0.05em;
-  font-size: clamp(3.6rem, 15vw, 12rem); color: var(--fg);
+  font-size: clamp(3.2rem, 11vw, 9rem); color: var(--fg);
   transition: color 0.6s ease;
 }
 .j-title span { display: block; }
@@ -58,6 +75,42 @@
   transition: color 0.6s ease;
 }
 .j-dates { margin: 28px 0 0; font-size: 0.7rem; letter-spacing: 0.2em; }
+
+/* ---- photographs ----
+   Same framed treatment as .hero-photo on the homepage: hairline border,
+   hard acid offset, no radius. A file that fails to load removes its own
+   frame (see <Frame> in AI4ALL.jsx) rather than leaving a gap. */
+.j-frame { margin: 0; }
+.j-frame__img {
+  border: 1px solid var(--fg); overflow: hidden; aspect-ratio: 4 / 5;
+  background: var(--bg); box-shadow: 12px 12px 0 var(--acid);
+  transition: border-color 0.6s ease, background 0.6s ease;
+}
+.j-frame__img img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  display: block;
+}
+.j-frame figcaption { margin-top: 15px; font-size: 0.64rem; letter-spacing: 0.12em; }
+
+/* ---- mid-page photo break ---- */
+.j-gallery {
+  max-width: 1180px; margin: 0 auto; padding: 11vh 0;
+  border-top: 1px solid var(--hair); transition: border-color 0.6s ease;
+}
+.j-gallery__grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: clamp(26px, 4vw, 58px); max-width: 860px;
+}
+.j-gallery .kicker .idx { letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  .j-masthead { grid-template-columns: 1fr; align-content: center; }
+  .j-frame--portrait { max-width: 300px; }
+  .j-frame__img { box-shadow: 8px 8px 0 var(--acid); }
+}
+@media (max-width: 620px) {
+  .j-gallery__grid { grid-template-columns: 1fr; max-width: 320px; }
+}
 
 /* ---- stats ---- */
 .j-stats {
