@@ -1,46 +1,46 @@
+// Router shell. Smooth scroll, the cursor blob and the page switcher are
+// site-wide; everything else belongs to a route.
 import { useEffect } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Experience from './three/Experience.jsx'
-import Overlay from './ui/Overlay.jsx'
-import Hud from './ui/Hud.jsx'
 import Blob from './ui/Blob.jsx'
-import { initScroll, scrollState } from './scroll/scroll.js'
+import PageNav from './ui/PageNav.jsx'
+import Home from './pages/Home.jsx'
+import AI4ALL from './pages/AI4ALL.jsx'
+import { initScroll } from './scroll/scroll.js'
+import { useRoute } from './lib/router.jsx'
+import './pages/ai4all.css'
 
 export default function App() {
+  const route = useRoute()
+
   useEffect(() => {
     const cleanup = initScroll()
-    // Recalculate triggers after fonts + layout settle.
     const r = setTimeout(() => ScrollTrigger.refresh(), 350)
-
-    // While scrolling, fade + blur the 3D layer so the text takes the foreground;
-    // when the scroll settles, the plane comes back into focus.
-    let raf
-    let cur = 0
-    const loop = () => {
-      const target = Math.min(1, Math.abs(scrollState.velocity) / 32)
-      cur += (target - cur) * 0.12
-      const el = document.querySelector('.canvas-layer')
-      if (el) {
-        // opacity only — cheap; fades the plane back so text leads while scrolling
-        el.style.opacity = (1 - cur * 0.72).toFixed(3)
-      }
-      raf = requestAnimationFrame(loop)
-    }
-    raf = requestAnimationFrame(loop)
-
-    return () => {
-      clearTimeout(r)
-      cancelAnimationFrame(raf)
-      cleanup()
-    }
+    return () => { clearTimeout(r); cleanup() }
   }, [])
+
+  // Each route has its own height and its own triggers. Kill the outgoing
+  // page's ScrollTriggers and re-measure once the new one has painted,
+  // otherwise reveals fire against stale positions.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const r = setTimeout(() => ScrollTrigger.refresh(), 120)
+    return () => clearTimeout(r)
+  }, [route])
+
+  // Keep the tab title honest per route.
+  useEffect(() => {
+    document.title =
+      route === '/ai4all'
+        ? 'TWELVE DAYS — STANFORD AI4ALL'
+        : 'ADITHYA P. — AVIATION / BUILDER'
+  }, [route])
 
   return (
     <>
-      <Experience />
       <Blob />
-      <Overlay />
-      <Hud />
+      <PageNav />
+      {route === '/ai4all' ? <AI4ALL /> : <Home />}
     </>
   )
 }

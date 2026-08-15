@@ -9,3 +9,6 @@ dist-ssr
 logs
 *.log
 npm-debug.log*
+
+# local editor/tooling config
+.claude
