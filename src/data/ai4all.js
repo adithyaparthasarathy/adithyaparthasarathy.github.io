@@ -6,7 +6,7 @@
 export const meta = {
   eyebrow: 'STANFORD AI4ALL · NLP COHORT',
   title: 'TWELVE\nDAYS',
-  sub: 'Forty students. Two weeks on campus. What we were taught, by whom, and which ideas actually changed how I work.',
+  sub: 'Forty of us spent two weeks on campus in the NLP cohort. This is what we were taught, who taught it, and which ideas changed how I work.',
   dates: '20 — 31 JULY 2026',
   demo: 'https://fake-news-detector-tau-three.vercel.app',
 }
@@ -87,8 +87,9 @@ export const days = [
     art: '/img/ai4all/day-01.png',
     artAlt: 'A rigid list of rules on one side, a scatter of examples forming their own pattern on the other',
     body: [
-      'We opened in the Fujitsu Room on the fourth floor of Gates. The first idea of the program turned out to sit underneath every other one: with ordinary code you tell a machine exactly what to do, and with machine learning you show it examples and it works out the pattern itself. Which means a system’s behaviour comes from the data you picked, not the rules you wrote.',
-      'In the afternoon the cohorts split. Computer Vision stayed in Gates; Medical AI, Robotics and my NLP group crossed to CoDa. Students from across the US and from France, Canada and China, so our first conversation about misinformation already had four national contexts in it. Mei Tan and Varun Mangla set out the plan: build something that separates real news from fake, starting unsupervised and working up to transformers.',
+      'We opened in the Fujitsu Room on the fourth floor of Gates, and the first thing they taught us ended up sitting underneath everything else I learned. When you write ordinary code, you tell the machine every step and it does exactly that and nothing more. When you build a machine learning system, you hand it examples and it works out the pattern on its own.',
+      'I had heard that before and thought I understood it. What I had missed was the cost. If the model learns its behaviour from your examples, you can no longer fix that behaviour by writing better rules. You fix it by choosing better data. Every gap in what you collected turns into a gap in what the model does, and you will never find it by rereading your own code.',
+      'That afternoon the cohorts split up. Computer Vision stayed in Gates, and Medical AI, Robotics and my NLP group walked over to CoDa. People had come from across the US and from France, Canada and China, so our first argument about what counts as misinformation already had four countries in it. Mei Tan and Varun Mangla laid out our two weeks: build a system that separates real news from fake, start with methods that need no labels at all, and work up to transformers.',
     ],
   },
   {
@@ -98,8 +99,9 @@ export const days = [
     art: '/img/ai4all/day-02.png',
     artAlt: 'An image grid and a language waveform resolving into the same representation',
     body: [
-      'The morning lecture was about turning text into something a model can compute over. Tokenisation, vocabulary, and the basic problem that a computer knows nothing about a word until you hand it a number.',
-      'Then Jiajun Wu on computer vision. I am in the NLP cohort and I filled more pages that hour than I expected, because it was the same idea as the day before. A vision model is not following a description of what a cat looks like. It pulls patterns out of examples the way a language model does, and the fact that one runs on pixels and the other on words is closer to plumbing than to a real difference.',
+      'The morning lecture covered how you get text into a model at all. A computer knows nothing about a word until you give it a number, so you break each sentence into tokens, collect every token you have seen into a vocabulary, and index them. Everything downstream inherits that translation, which is why two systems can read one sentence and disagree about what is even in it.',
+      'Jiajun Wu taught computer vision in the afternoon. I am in the NLP cohort and expected to sit through it politely, and instead I filled more pages that hour than in any other lecture. A vision model does not follow a description of what a cat looks like. It pulls patterns out of labelled examples, which is exactly what my text model was doing. One runs on pixel values and the other on token counts, and that turned out to be a difference in plumbing rather than in kind.',
+      'That was the first time the four cohorts stopped looking to me like four subjects and started looking like one method aimed in four directions.',
     ],
   },
   {
@@ -109,8 +111,10 @@ export const days = [
     art: '/img/ai4all/day-03.png',
     artAlt: 'Two overlapping circles with the intersection highlighted, showing conditional probability',
     body: [
-      'We got our datasets: about 12,600 real articles from Reuters, about 12,600 fabricated, and LIAR, political statements rated by fact-checkers on a six-point scale from true down to pants on fire. Before touching any of it we were made to think about where those labels came from. One editor went through all twelve thousand LIAR statements by hand, and every model trained on that data inherits all of it, fatigue included.',
-      'Then probability from the beginning, up to the clearest explanation of conditional probability I have heard: what is the chance that “piña colada” means a drink, given that the same sentence contains the word “delicious”? Letting the words around a word change what you believe it means is roughly what attention does. We derived Bayes by hand and applied it to spam, which exposed the assumption sitting inside Naive Bayes: that every word in a document is independent of every other word. Someone asked how often that is true of language. Never. It is one of the strongest baselines in text classification anyway.',
+      'We got our datasets: roughly 12,600 real articles from Reuters, roughly 12,600 fabricated ones, and LIAR, a set of political statements that fact-checkers rated on a six-point scale running from true down to pants on fire.',
+      'Before we were allowed to train anything, the mentors made us ask where those ratings came from. One editor read all twelve thousand LIAR statements and judged each one by hand. Somebody sat down twelve thousand times and decided whether a claim was half-true or barely-true, and any model trained on that file inherits those decisions along with whatever fatigue had set in by statement nine thousand. Later in the week they had us label data ourselves so we would know what that work feels like, and it changed how I read a benchmark score.',
+      'Then we started probability from the beginning: sample spaces, dependent events, the sock drawer problem. Conditional probability came with the clearest explanation I have heard. What is the chance that piña colada refers to a drink, given that the same sentence contains the word delicious? The word next door changes what you believe the first word means, and getting a model to do that deliberately is roughly what an attention mechanism is for.',
+      'We derived Bayes theorem by hand and ran it on spam. Working through it exposed the assumption buried inside Naive Bayes, which is that every word in a document is independent of every other word. Someone asked how often that holds for English. Never. The method is called naive for that reason and it still beats far more sophisticated models on plenty of text problems.',
     ],
     quote: {
       text: 'What do we actually want from AI? Not just efficiency. Consider whether the difficulty and the making are part of what gives work its value.',
@@ -124,9 +128,11 @@ export const days = [
     art: '/img/ai4all/day-04.png',
     artAlt: 'An empty image frame surrounded by confident annotations and a diagnosis pointing at nothing',
     body: [
-      'The Medical AI lecture was the hour that stayed with me. Our speaker pasted a physician’s case notes into Gemini: a seven-year-old boy, two years of recurrent inflammatory attacks, elevated markers, imaging that showed nothing conclusive, a series of specialists who could not find the cause. The model named the condition in seconds. Then he told us the seven-year-old was him. His parents had taken him to more than ten doctors along the East Coast. The one who solved it had seen the same lab markers years earlier, remembered, and ordered the genetic test. The condition turns up in about one in fifty to a hundred thousand people.',
-      'He would not let that become a criticism of the other doctors. No physician holds every rare disease in memory. The model is not smarter than they were, it has read more and it does not forget, and that reframing is the most useful way I have found to think about where these systems genuinely help.',
-      'The afternoon was Mohammad Asadi on multimodal physician assistants, including the work his group calls medical mirages. They sent twelve leading models a prompt asking them to identify tissue in a histopathology slide and deliberately attached no image. More than 60% of the time the models produced a confident, detailed description of a slide that did not exist and then diagnosed it. They do not imagine healthy tissue. They imagine tumours.',
+      'The Medical AI lecture was the hour I keep coming back to. Our speaker pasted a physician\'s case notes into Gemini: a seven-year-old boy, two years of recurrent inflammatory attacks, elevated markers, imaging that showed nothing conclusive, and a run of specialists who could not find a cause. The model named the condition in seconds.',
+      'Then he told us the seven-year-old was him. His parents had taken him to more than ten doctors along the East Coast. The one who finally solved it had treated a patient with the same lab markers years earlier, remembered that case, and ordered the genetic test that confirmed it. The condition shows up in roughly one in fifty to a hundred thousand people.',
+      'He was careful not to turn that into a story about bad doctors. No physician carries every rare disease in memory, and the model was not reasoning better than any of them. It has read more and it does not forget. Treating these systems as recall at a scale no person can match, rather than as judgment, is the most useful frame I picked up in two weeks.',
+      'Mohammad Asadi spoke in the afternoon on multimodal physician assistants. His lab builds systems where separate expert models read the ECG, the echocardiogram and the cardiac MRI, and an orchestrating model checks their conclusions against each other. When two of them disagree, that disagreement carries real diagnostic information, and the field had been throwing it away because each model was trained on its own.',
+      'He finished with the work his group calls medical mirages. They sent twelve leading models a prompt asking them to identify the tissue in a histopathology slide, and attached no image at all. More than 60% of the time the models described a slide that did not exist, in detail, and then diagnosed it. They do not invent healthy tissue. They invent tumours. Of roughly 1,400 AI-enabled medical devices the FDA has cleared, not one is a generative model.',
     ],
     quote: { text: 'Confidence is not evidence.', cite: 'Mohammad Asadi — Towards Multimodal Physician Assistants' },
   },
@@ -137,8 +143,10 @@ export const days = [
     art: '/img/ai4all/day-05.png',
     artAlt: 'A patient timeline with a few sparse events and long empty stretches between them',
     body: [
-      'The faculty talk on AI in healthcare used no slides at all. He had us turn our paper landscape, draw an arrow across the top for five years of a life, and mark the medical events along it. The point was that medical data is structurally incomplete. A self-driving car has fifteen sensors reporting continuously. A person turns up at a hospital, has three tests, then generates nothing for two years. Every method we use assumes a full matrix and clinical data never is. Stanford Hospital runs 1,544 separate IT systems and stores ultrasound five different ways depending on which department did the scan.',
-      'Then the constraint nobody writes papers about: work capacity. There are 123 medical specialties. Say most of them deploy a model that runs during your fifteen-minute appointment and ten percent raise an alert. That is twelve alerts, two minutes of follow-up each, twenty-four minutes of work inside a fifteen-minute visit. Thousands of medical AI papers appear every year and very few are ever deployed, and the reason is rarely accuracy. Nobody asked who would do the resulting work.',
+      'The faculty talk on AI in healthcare used no slides. He had us turn our paper sideways, draw an arrow across the top standing for five years of a life, and mark the medical events along it. Most of us drew four or five dots with long gaps between them, which was his point.',
+      'Medical data is incomplete in a way most data is not. A self-driving car carries fifteen sensors reporting continuously, and markets and weather and video all arrive as unbroken streams. A person shows up at a hospital, gets three tests, and then generates nothing at all for two years. Every method we had been taught assumes a full matrix of observations, and clinical records never are. Stanford Hospital runs 1,544 separate IT systems, and it stores ultrasound five different ways depending on which department ran the scan.',
+      'He also gave us a grid: classify, predict and recommend, crossed against the science, the practice and the business of medicine. Classification is the easy corner. Prediction is harder. Recommendation is brutal, because the moment you recommend an action you are claiming cause rather than correlation. He described a group who clustered a few hundred patients and found that one cardiac condition was actually three diseases with different survival curves. A real result, and it will still take another decade to change what a physician does on a Tuesday morning.',
+      'The last idea was the one nobody publishes, which is who does the resulting work. There are 123 medical specialties. Suppose most of them deploy a model that runs during your fifteen-minute appointment, and suppose ten percent of those models raise an alert. That is twelve alerts at two minutes of follow-up each, so twenty-four minutes of new work inside a fifteen-minute visit. Thousands of medical AI papers come out every year and almost none reach a clinic. Accuracy is rarely what stopped them.',
     ],
     quote: {
       text: 'A model is a complete encapsulation of what you trained it on. Train it on junk and it learns junk.',
@@ -152,8 +160,8 @@ export const days = [
     art: '/img/ai4all/day-06.png',
     artAlt: 'A small body on an elliptical orbit approaching a planet, with impact rings',
     body: [
-      'Saturday at the California Academy of Sciences. The planetarium programme covered Barringer Crater in Arizona and Chicxulub beneath the Yucatán, two hundred kilometres wide, which ended the Cretaceous mostly by filling the atmosphere with debris and shutting down photosynthesis for months rather than through the impact itself.',
-      'What stuck with me was the timescale of the observation work behind all of it. Cataloguing near-Earth objects is decades of patient measurement with no immediate payoff, done so that a future generation has the data to act on. After a week of trying to move a number by Friday, that was worth hearing.',
+      'We spent Saturday at the California Academy of Sciences. The planetarium programme covered Barringer Crater in Arizona, dug out by an object maybe thirty metres across, and Chicxulub under the Yucatán, which is two hundred kilometres wide. Chicxulub ended the Cretaceous less through the impact itself than by throwing up enough debris to shut down photosynthesis for months afterwards.',
+      'What stayed with me was the work behind knowing any of that. Cataloguing near-Earth objects means decades of measurement that pays off for nobody who does the measuring, carried out so a later generation has the numbers when it needs them. I had spent the week trying to move a metric before Friday, and it was worth remembering that some questions run on a different clock.',
     ],
   },
   {
@@ -163,8 +171,8 @@ export const days = [
     art: '/img/ai4all/day-07.png',
     artAlt: 'Four separate paths converging on a single point',
     body: [
-      'Our free day ended with a mixer where the four cohorts finally compared notes. Robotics was simulating an arm that identifies and sorts objects. Computer Vision was working with satellite imagery. Medical AI was adapting a vision-language model for biomedical images, running into exactly the domain-adaptation problems Mohammad Asadi had described on Thursday.',
-      'Four different problems, and everyone was stuck on a version of the same one: the general-purpose model is not good enough on the specific task, and the real work is closing that gap honestly.',
+      'Our free day ended with a mixer where the four cohorts finally compared notes. Robotics was simulating an arm that identifies an object and sorts it, so they were deep in kinematics. Computer Vision was working on satellite imagery. Medical AI was adapting a vision-language model to biomedical images and running straight into the domain-adaptation problems Mohammad Asadi had described on Thursday.',
+      'Four unrelated problems, and every one of us had stalled in the same place. The general-purpose model performs worse on your specific task than the demo led you to expect, and the actual work is closing that gap without fooling yourself about how far you have closed it.',
     ],
   },
   {
@@ -175,17 +183,19 @@ export const days = [
     artAlt: 'A confusion matrix with precision and recall marked on opposite axes',
     feature: true,
     body: [
-      'Monday was about evaluation and it was the most useful day of the two weeks. We started with why accuracy is a bad measure. If 95% of your examples carry one label, a model that always guesses that label scores 95% having learned nothing. There is far more real news in the world than fabricated news, so this was about to be my problem specifically.',
-      'Then precision and recall, taught by argument rather than formula. Screening for a malignant tumour, the room converged on recall. Predicting guilt in a criminal case, we split, and one student argued for precision because wrongly convicting someone follows them for the rest of their life. Nobody had a rebuttal. There is no universally right answer, only a decision about which error you are willing to accept, and that is a value judgment rather than a technical one.',
-      'The idea that redirected my project was internal versus external validity. A strong score on your own held-out test set only proves you beat your own earlier attempts. I took two results to the mentors that afternoon. My six-class LIAR classifier was doing badly, macro F1 between 0.22 and 0.36, and the fix had nothing to do with hyperparameters: the six labels are ordinal, so classification was the wrong shape for the problem. The second result was a fine-tuned model returning 1.00 on every metric.',
+      'Monday covered evaluation, and it was the most useful day of the two weeks. We started with why accuracy misleads you. If 95% of your examples carry one label, a model that guesses that label every single time scores 95% and has learned nothing whatsoever. There is far more real news in the world than fabricated news, so this was about to be my problem specifically.',
+      'Then came precision and recall, taught by argument instead of by formula. Screening for a malignant tumour, the room converged on recall, because missing a cancer costs more than a false alarm that sends someone for one more test. Predicting guilt in a criminal case, we split. One student argued for precision on the grounds that a wrongful conviction follows a person for the rest of their life in a way an acquittal never does, and nobody had a good answer to that. There is no universally correct choice here, only a decision about which kind of error you are willing to live with, and that decision belongs to whoever carries the cost rather than to whoever writes the code.',
+      'The idea that redirected my whole project was internal versus external validity. A strong score on your own held-out test set proves exactly one thing, which is that you beat your own earlier attempts on data you collected yourself. External validity asks whether the model still works on data from somewhere you have never been. That is the only version of the question that matters if anyone is going to use the thing.',
+      'I took two results to the mentors that afternoon. The first was my six-class LIAR classifier, which was doing badly, with macro F1 between 0.22 and 0.36. The fix had nothing to do with hyperparameters. Those six labels are ordinal, so when the truth is barely-true, guessing false and guessing pants on fire are not equally wrong, and yet a classifier punishes both mistakes identically. Predicting a score along a continuum and grading it with Spearman correlation fits the shape of the problem. Classification never did.',
+      'The second result was a fine-tuned model returning 1.00 on every metric.',
     ],
     quote: {
       text: 'It’s found a hack. It’s definitely found a hack. Somewhere in here it’s found a hack. Go find what the hack is and remove it.',
       cite: 'My mentor, about four seconds after seeing a perfect score',
     },
     after: [
-      'He was right. The model was not reading the articles, it had found a shortcut in how the data was formatted and was exploiting it, which is a failure of my pipeline rather than a win for the model. So I built an external test set: 2,500 fabricated articles from sources the model had never seen, on topics absent from my training data, mixed with real ones. On that, my Naive Bayes classifier came back around 0.84 F1. Lower, and worth far more.',
-      'When I asked what score I should be aiming for, the answer was that no such number exists on its own. A browser extension showing a soft warning is advisory and 0.7 may be plenty. A diagnostic system carries a different burden. The metric follows from the deployment, not the other way around.',
+      'He was right. The model had never been reading the articles at all. It had found a shortcut in how the data was formatted and was exploiting that, which makes a perfect score a failure of my pipeline rather than a success of the model. So I built an external test set: 2,500 fabricated articles from outlets the model had never seen, on topics missing from my training data, mixed in with real ones. Against that, my Naive Bayes classifier came back around 0.84 F1. That is a lower number, and it was worth far more to me than the one before it.',
+      'I asked what score I should be aiming for. The answer was that no such number exists on its own. A browser extension that shows a soft warning is advisory, and 0.7 might be plenty, because the cost of being wrong is somebody ignoring a banner. A system that feeds into a diagnosis carries a different cost and needs a different threshold. You choose the metric and the target once you understand what happens when the model is wrong, not before.',
     ],
   },
   {
@@ -195,9 +205,10 @@ export const days = [
     art: '/img/ai4all/day-09.png',
     artAlt: 'Three rows: a sequential chain, a sliding window, and a fully connected attention mesh',
     body: [
-      'Tuesday covered neural architectures and retroactively explained the limits of everything I had built the week before. Under a bag-of-words representation the phrase “not fake” is the word not and the word fake with nothing connecting them, which means every model I had trained so far was incapable of reading a sentence.',
-      'The running example was “the movie seemed boring at first, but then it became surprisingly good.” Word counting is stuck: it sees boring, it sees good, it cannot resolve them. An RNN carries a hidden state forward, turns negative at boring and starts reversing at but. A CNN slides a window so “boring at first” is read as a unit. A transformer drops sequence altogether and lets surprisingly attend straight back to boring at first, because that is where the meaning of the sentence actually lives. Frequency, order, or long-range relationship: you commit to one of those positions before writing any code.',
-      'In the afternoon, Yuejiag Liu on robotics, a tour of the Stanford Robotics Center, and Bo Young Lee of AI4ALL National.',
+      'Tuesday covered neural architectures, and it explained the ceiling I had been hitting all week. Under a bag-of-words representation, the phrase not fake is just the word not and the word fake dropped into the same bucket with nothing connecting them. Every model I had trained up to that point was counting vocabulary rather than reading sentences.',
+      'The example that made it land was this: the movie seemed boring at first, but then it became surprisingly good. Word counting is stuck there. It sees boring, it sees good, and it has no way to work out which one wins. A recurrent network reads left to right and carries a hidden state forward, so it turns negative at boring and starts reversing at but. A convolutional network slides a window across the text, so boring at first gets weighed as one unit instead of three unrelated words, and a pooling layer decides which phrases carry the weight.',
+      'Transformers throw out sequential reading altogether. By the time a recurrent network reaches surprisingly, the phrase boring at first sits five words back and has been diluted by everything in between. Attention lets surprisingly look straight back at it, because that is where the meaning of the sentence actually lives. Each architecture is a claim about what matters in language: how often words appear, what order they come in, or which distant words belong together. You commit to one of those claims before you write a line of code.',
+      'In the afternoon Yuejiag Liu talked to us about robotics, we toured the Stanford Robotics Center, and Bo Young Lee from AI4ALL National spoke at the end of the day.',
     ],
   },
   {
@@ -207,8 +218,9 @@ export const days = [
     art: '/img/ai4all/day-10.png',
     artAlt: 'A tangled line gradually resolving into a straight path',
     body: [
-      'Two full working days, and I want to describe them accurately, because this is what most of research consists of and it never appears in the highlight reel.',
-      'I traced back through the preprocessing to find where information about the label was reaching the model, and removed it. I re-ran every model against the external test set so my numbers were finally comparable. I rebuilt the LIAR component along the lines suggested on Monday. And I cut two pieces of the project I was attached to and could not defend in eight minutes, which was the least enjoyable and probably most valuable decision of the week. Almost none of that produces an interesting sentence. All of it is why the final result was worth presenting.',
+      'Two full working days, and I want to describe them honestly, because this is what most of research turns out to be and none of it makes a highlight reel.',
+      'I traced back through my preprocessing until I found the place where information about the label was leaking into the features, and I took it out. I re-ran every model against the external test set so the numbers could finally be compared with each other. I rebuilt the LIAR component as a regression along the lines the mentors had suggested on Monday. Then I cut two pieces of the project I liked and could not defend in an eight-minute presentation, which was the least enjoyable decision of the week and probably the most valuable one.',
+      'None of that produces a sentence worth reading. All of it is why the result held up on Friday.',
     ],
   },
   {
@@ -218,8 +230,8 @@ export const days = [
     art: '/img/ai4all/day-12.png',
     artAlt: 'A presentation screen showing a rising result in front of an audience',
     body: [
-      'Each cohort presented to Stanford faculty, mentors and each other. I presented the fake news detector: roughly 25,000 articles cleaned, clustered with TF-IDF and K-Means to establish what fabricated news is even about before trying to classify it, log-odds to surface the vocabulary separating the two classes, Naive Bayes and Logistic Regression trained and compared, and everything validated against the external test set rather than my own data. 0.84 F1 on sources it had never seen. The live demo ran, which was not guaranteed.',
-      'Then we watched the other three cohorts. A working simulation of a robotic arm that sorts objects. The satellite imagery work. The adapted vision-language model for biomedical images. Four problems that could not have looked more different two weeks earlier, and by the end all four presentations were about the same thing: the gap between a model that scores well and a model that works.',
+      'Each cohort presented to Stanford faculty, to the mentors, and to each other. I walked through the fake news detector: cleaning roughly 25,000 articles, clustering them with TF-IDF and K-Means to work out what fabricated news is even about before trying to classify it, using log-odds to surface the vocabulary that separates the two classes, training Naive Bayes and Logistic Regression and comparing them against each other, then validating all of it on the external test set instead of on my own data. It scored 0.84 F1 on articles from sources it had never seen. The live demo ran, which I had not been taking for granted.',
+      'Then we watched the other three cohorts. Robotics showed a working simulation of an arm that sorts objects. Computer Vision showed the satellite imagery work. Medical AI showed their adapted vision-language model. Two weeks earlier those three projects and mine could not have looked less alike, and by Friday all four presentations were making the same argument. There is a gap between a model that scores well and a model that works, and closing it honestly is the actual job.',
     ],
   },
 ]
@@ -227,15 +239,15 @@ export const days = [
 export const takeaways = [
   {
     title: 'Confidence is not evidence',
-    body: 'I watched a researcher show that leading models will describe and diagnose a medical image that was never provided. Four days later my own model handed me a perfect score by exploiting a formatting artefact. The same lesson arrived twice from opposite directions.',
+    body: 'I watched a researcher show that leading models will describe and then diagnose a medical image nobody ever gave them. Four days later my own model handed me a perfect score by exploiting a formatting artefact. How certain a system sounds tells you nothing about whether it is right, so I now check the results I like best before I check the rest.',
   },
   {
     title: 'The model is rarely the hard part',
-    body: 'The work is knowing what your data is missing, picking a metric that matches what happens when you are wrong, and knowing who acts on the output. A system that raises twelve alerts inside a fifteen-minute appointment has helped nobody, whatever its accuracy.',
+    body: 'Most of the difficulty sits around the model rather than inside it. You have to know what your data never recorded, and you have to pick a metric that matches what it costs to be wrong. A system that raises twelve alerts inside a fifteen-minute appointment has helped nobody, however accurate each one of those alerts is.',
   },
   {
     title: 'Simple methods deserve more respect',
-    body: 'Naive Bayes rests on an assumption about language that is plainly false, and it was still my most honest performer. One of the faculty told us logistic regression is enough the overwhelming majority of the time, and he was not being modest.',
+    body: 'Naive Bayes assumes that every word in a sentence is independent of every other word, which is obviously false about English, and it still gave me my most trustworthy numbers. One of the faculty told us logistic regression handles the overwhelming majority of real problems, and nothing I built in those two weeks argued with him.',
   },
 ]
 
