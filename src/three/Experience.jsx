@@ -2,12 +2,12 @@
 // that flies the PLANE along a path (banking into turns, dipping down) while a
 // chase camera trails behind it — so scrolling reads as forward flight, not an
 // orbiting camera around a stationary model.
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
 import Plane, { ACID } from './Plane.jsx'
-import { scrollState, sampleCamera } from '../scroll/scroll.js'
+import { scrollState, sampleCamera, setFlightPaths } from '../scroll/scroll.js'
 import { NIGHT_START, NIGHT_FULL } from '../data/site.js'
 
 const BONE_BG = '#E9E3D5'
@@ -47,13 +47,13 @@ function CameraRig() {
   return null
 }
 
-function NightRig({ glowRef, keyRef }) {
+function NightRig({ glowRef, keyRef, start, full }) {
   const { scene } = useThree()
   const day = useMemo(() => new THREE.Color(BONE_BG), [])
   const night = useMemo(() => new THREE.Color(NIGHT_BG), [])
   const tmp = useMemo(() => new THREE.Color(), [])
   useFrame(() => {
-    const k = THREE.MathUtils.smoothstep(scrollState.progress, NIGHT_START, NIGHT_FULL)
+    const k = THREE.MathUtils.smoothstep(scrollState.progress, start, full)
     tmp.copy(day).lerp(night, k)
     if (scene.background) scene.background.copy(tmp)
     if (scene.fog) scene.fog.color.copy(tmp)
@@ -63,11 +63,24 @@ function NightRig({ glowRef, keyRef }) {
   return null
 }
 
-export default function Experience() {
+export default function Experience({
+  paths,
+  nightStart = NIGHT_START,
+  nightFull = NIGHT_FULL,
+  className = '',
+}) {
   const glowRef = useRef()
   const keyRef = useRef()
+
+  // Install this route's flight before the canvas paints its first frame, and
+  // hand the paths back to the homepage default on unmount.
+  useLayoutEffect(() => {
+    setFlightPaths(paths)
+    return () => setFlightPaths(null)
+  }, [paths])
+
   return (
-    <div className="canvas-layer">
+    <div className={`canvas-layer ${className}`.trim()}>
       <Canvas
         camera={{ position: [4.6, 1.4, 5.8], fov: 40 }}
         dpr={[1, 1.6]}
@@ -92,7 +105,7 @@ export default function Experience() {
           />
         </Suspense>
         <CameraRig />
-        <NightRig glowRef={glowRef} keyRef={keyRef} />
+        <NightRig glowRef={glowRef} keyRef={keyRef} start={nightStart} full={nightFull} />
       </Canvas>
     </div>
   )

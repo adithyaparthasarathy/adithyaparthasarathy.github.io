@@ -1,0 +1,256 @@
+/* ============================================================================
+   AI4ALL JOURNAL — long-form page in the site's instrument/brutalist language.
+   Every colour comes from the tokens in index.css, so day↔night comes free.
+   All selectors are `j-` prefixed to stay out of the .scene cascade.
+   ============================================================================ */
+
+/* ---- page switcher (both routes) ---- */
+.pagenav {
+  position: fixed;
+  top: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 7;
+  display: flex; gap: 2px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  transition: background 0.6s ease, border-color 0.6s ease;
+}
+.pagenav__link {
+  font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em;
+  padding: 9px 16px; color: var(--fg-soft);
+  transition: background 0.2s, color 0.2s;
+  min-height: 34px; display: flex; align-items: center;
+}
+.pagenav__link.is-active { background: var(--acid); color: #fff; }
+.pagenav__link:not(.is-active):hover { color: var(--acid); }
+.pagenav__link:focus-visible { outline: 2px solid var(--acid); outline-offset: 2px; }
+
+/* The homepage HUD parks its callsign top-left and its readout top-right. Above
+   ~940px there is room between them for a centred switcher; below that they
+   close in, so the switcher drops to its own row underneath instead. */
+@media (max-width: 940px) {
+  .pagenav { top: 72px; }
+  .pagenav__link { padding: 8px 13px; font-size: 0.58rem; }
+}
+
+/* ---- page shell ---- */
+.j-page { position: relative; z-index: 2; padding: 0 var(--pad) 0; }
+
+/* The HUD's altimeter tape is fixed to the right edge and only hides at 720px.
+   Above that, reserve its full width (34px offset + track + readout) so body
+   copy never runs underneath it. The journal's blocks are `margin: 0 auto`
+   inside this box, so they sit a little left of centre on wide screens, which
+   reads as deliberate against the instrument furniture on the right. */
+@media (min-width: 721px) {
+  .j-page { padding-right: calc(var(--pad) + 152px); }
+}
+
+/* The plane flies behind a page of body copy here, not behind a hero, so the
+   canvas sits back further than it does on the homepage. AI4ALL.jsx drives the
+   exact value per frame; this is the value it starts at. */
+.canvas-layer--journal { opacity: 0.62; }
+
+/* ---- masthead ---- */
+.j-masthead {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
+  gap: clamp(30px, 5vw, 76px);
+  align-items: center;
+  /* top pad must clear the fixed .pagenav on short viewports, where the
+     vertically-centred content would otherwise ride up underneath it */
+  padding: clamp(112px, 18vh, 220px) 0 12vh;
+  max-width: 1180px; margin: 0 auto;
+}
+.j-title {
+  margin: 0; font-weight: 800; text-transform: uppercase;
+  line-height: 0.82; letter-spacing: -0.05em;
+  font-size: clamp(3.2rem, 11vw, 9rem); color: var(--fg);
+  transition: color 0.6s ease;
+}
+.j-title span { display: block; }
+.j-title span:nth-child(2) { color: var(--acid); font-style: italic; }
+.j-sub {
+  margin: 6vh 0 0; max-width: 46ch;
+  font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--fg-soft);
+  transition: color 0.6s ease;
+}
+.j-dates { margin: 28px 0 0; font-size: 0.7rem; letter-spacing: 0.2em; }
+
+/* ---- photographs ----
+   Same framed treatment as .hero-photo on the homepage: hairline border,
+   hard acid offset, no radius. A file that fails to load removes its own
+   frame (see <Frame> in AI4ALL.jsx) rather than leaving a gap. */
+.j-frame { margin: 0; }
+.j-frame__img {
+  border: 1px solid var(--fg); overflow: hidden; aspect-ratio: 4 / 5;
+  background: var(--bg); box-shadow: 12px 12px 0 var(--acid);
+  transition: border-color 0.6s ease, background 0.6s ease;
+}
+.j-frame__img img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  display: block;
+}
+.j-frame figcaption { margin-top: 15px; font-size: 0.64rem; letter-spacing: 0.12em; }
+
+/* ---- mid-page photo break ---- */
+.j-gallery {
+  max-width: 1180px; margin: 0 auto; padding: 11vh 0;
+  border-top: 1px solid var(--hair); transition: border-color 0.6s ease;
+}
+.j-gallery__grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: clamp(26px, 4vw, 58px); max-width: 860px;
+}
+.j-gallery .kicker .idx { letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  .j-masthead { grid-template-columns: 1fr; align-content: center; }
+  .j-frame--portrait { max-width: 300px; }
+  .j-frame__img { box-shadow: 8px 8px 0 var(--acid); }
+}
+@media (max-width: 620px) {
+  .j-gallery__grid { grid-template-columns: 1fr; max-width: 320px; }
+}
+
+/* ---- stats ---- */
+.j-stats {
+  max-width: 1180px; margin: 0 auto 14vh;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1.5px solid var(--fg); border-left: 1px solid var(--hair);
+  transition: border-color 0.6s ease;
+}
+.j-stat {
+  padding: 26px 20px;
+  border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
+.j-stat b {
+  display: block; font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 800;
+  letter-spacing: -0.045em; line-height: 1; color: var(--acid);
+  font-variant-numeric: tabular-nums; margin-bottom: 10px;
+}
+.j-stat span { font-size: 0.66rem; letter-spacing: 0.08em; line-height: 1.4; display: block; }
+
+@media (max-width: 720px) {
+  .j-stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 9vh; }
+}
+
+/* ---- day entries ---- */
+.j-days { max-width: 1180px; margin: 0 auto; }
+
+.j-day {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+  padding: 9vh 0; border-top: 1px solid var(--hair);
+  transition: border-color 0.6s ease;
+}
+.j-day--flip .j-day__art { order: 2; }
+.j-day--feature { border-top-width: 1.5px; border-top-color: var(--fg); }
+
+/* the art column tracks alongside the (much taller) text column */
+.j-day__art { position: sticky; top: 96px; }
+
+.j-plate {
+  border: 1px solid var(--fg); background: var(--bg);
+  box-shadow: 12px 12px 0 var(--acid);
+  aspect-ratio: 4 / 3; overflow: hidden;
+  transition: border-color 0.6s ease, background 0.6s ease;
+}
+.j-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* shown until the generated plate exists */
+.j-plate--fallback {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px;
+}
+.j-plate__idx {
+  font-family: var(--font-display); font-weight: 800; line-height: 1;
+  font-size: clamp(3rem, 9vw, 6rem); letter-spacing: -0.05em;
+  color: var(--fg); opacity: 0.14;
+}
+.j-plate__kicker { font-size: 0.62rem; letter-spacing: 0.18em; color: var(--dim); }
+
+.j-day__body { max-width: 60ch; }
+
+.j-day .kicker { flex-wrap: wrap; }
+.j-date { margin-left: auto; font-size: 0.64rem; letter-spacing: 0.14em; }
+
+.j-day__title {
+  margin: 0 0 30px; font-weight: 700;
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.03;
+  letter-spacing: -0.03em; color: var(--fg);
+  transition: color 0.6s ease; text-wrap: balance;
+}
+.j-day__title span { display: block; }
+
+.j-text {
+  margin: 0 0 20px; font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.68; color: var(--fg-soft);
+  transition: color 0.6s ease;
+}
+
+/* ---- quote ---- */
+.j-quote {
+  margin: 34px 0; padding: 24px 26px;
+  border-left: 3px solid var(--acid);
+  background: color-mix(in srgb, var(--acid) 7%, transparent);
+}
+.j-quote p {
+  margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.45rem); line-height: 1.36;
+  font-weight: 600; letter-spacing: -0.02em; color: var(--fg);
+  transition: color 0.6s ease;
+}
+.j-quote cite { display: block; margin-top: 14px; font-style: normal; font-size: 0.66rem; letter-spacing: 0.1em; }
+
+@media (max-width: 900px) {
+  .j-day { grid-template-columns: 1fr; gap: 26px; padding: 7vh 0; }
+  .j-day--flip .j-day__art { order: 0; }
+  .j-day__art { position: static; }
+  .j-plate { box-shadow: 8px 8px 0 var(--acid); }
+  .j-date { margin-left: 0; width: 100%; }
+}
+
+/* ---- closing ---- */
+.j-close {
+  max-width: 1180px; margin: 0 auto; padding: 14vh 0 10vh;
+  border-top: 1.5px solid var(--fg); transition: border-color 0.6s ease;
+}
+.j-close__title {
+  margin: 0 0 8vh; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.2rem, 7vw, 5.4rem); line-height: 0.9;
+  letter-spacing: -0.045em; color: var(--fg); transition: color 0.6s ease;
+}
+
+.j-takes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); }
+.j-take { background: var(--bg); padding: 30px 26px; transition: background 0.6s ease; }
+.j-take h3 {
+  margin: 0 0 14px; font-size: 1.14rem; font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.24; color: var(--acid); text-wrap: balance;
+}
+.j-take p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--fg-soft); }
+
+@media (max-width: 860px) { .j-takes { grid-template-columns: 1fr; } }
+
+.j-thanks {
+  margin: 8vh 0 0; max-width: 62ch; font-size: 0.98rem; line-height: 1.7;
+  color: var(--fg-soft); transition: color 0.6s ease;
+}
+
+.j-cta {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 6vh;
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em;
+  padding: 16px 26px; min-height: 48px;
+  border: 1px solid var(--fg); color: var(--fg);
+  box-shadow: 8px 8px 0 var(--acid);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+.j-cta .arrow { color: var(--acid); }
+@media (hover: hover) and (pointer: fine) {
+  .j-cta:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--acid); color: var(--acid); }
+}
+.j-cta:active { transform: translate(8px, 8px); box-shadow: 0 0 0 var(--acid); }
+
+.j-page .footer { margin-top: 6vh; padding-bottom: 8vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .j-cta { transition: none; }
+}

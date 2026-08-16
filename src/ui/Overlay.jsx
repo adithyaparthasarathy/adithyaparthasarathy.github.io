@@ -43,7 +43,7 @@ export default function Overlay() {
       <section className="scene scene--hero">
         <div className="hero-photo img-reveal">
           <img src={profile.photo} alt="Adithya Parthasarathy"
-            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = 'img/ph.svg' }} />
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/img/ph.svg' }} />
         </div>
         <div className="hero-copy">
           <p className="eyebrow reveal"><span className="dot" /> {profile.location} · CLASS OF 2029</p>

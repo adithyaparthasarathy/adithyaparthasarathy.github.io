@@ -8,7 +8,7 @@ export const profile = {
   location: 'REDMOND, WA',
   coords: '47.6740° N / 122.1215° W',
   role: 'AERO × NLP · CLASS OF 2029',
-  photo: 'img/me.jpg', // main photo (smiling, hands on desk)
+  photo: '/img/me.jpg', // main photo (smiling, hands on desk)
   heroSub:
     "I'm a sophomore at Redmond High. I work on aerodynamics and NLP — I built a wind tunnel in my garage to test flow-control ideas, and I train language models on messy real-world data. I got into Stanford's AI4ALL for NLP this summer.",
 }
@@ -25,7 +25,7 @@ export const scenes = [
   },
   {
     id: 'sja', type: 'show', index: '03', kicker: 'WSSEF · 1ST PLACE', side: 'left',
-    images: ['img/sja-1.jpg', 'img/sja-2.png', 'img/sja-3.png'],
+    images: ['/img/sja-1.jpg', '/img/sja-2.png', '/img/sja-3.png'],
     title: 'Synthetic jet\nactuators.',
     body:
       "I wanted to see if I could push stall back on a NACA 0012 wing using synthetic jet actuators — tiny pulsing jets that keep airflow attached a little longer. I ran CFD to figure out where they should go, then built the wind tunnel myself to test it: Arduino UNO R4, an MPU6050, an HX711 load cell, and piezo actuators on custom MOSFET circuitry. It won first place and two special awards at WSSEF.",
@@ -39,7 +39,7 @@ export const scenes = [
   },
   {
     id: 'ai4all', type: 'show', index: '05', kicker: 'STANFORD AI4ALL · NLP', side: 'right',
-    images: ['img/ai4all-2.jpg', 'img/ai4all-3.jpg', 'img/ai4all-1.jpg'],
+    images: ['/img/ai4all-2.jpg', '/img/ai4all-3.jpg', '/img/ai4all-1.jpg'],
     focus: ['center 30%', 'center 45%', 'center 35%'],
     title: 'Stanford\nAI4ALL.',
     body:
@@ -47,7 +47,7 @@ export const scenes = [
   },
   {
     id: 'vex', type: 'show', index: '06', kicker: 'VEX IQ · STATE CHAMPION', side: 'right',
-    images: ['img/vex-1.jpg', 'img/vex-2.jpg', 'img/vex-3.jpg', 'img/vex-4.jpg'],
+    images: ['/img/vex-1.jpg', '/img/vex-2.jpg', '/img/vex-3.jpg', '/img/vex-4.jpg'],
     focus: ['center 12%'], // vex-1 framed higher so your face isn't cropped; rest use the default
     title: 'Robotics, and\n40+ awards.',
     body:
@@ -55,9 +55,9 @@ export const scenes = [
   },
   {
     id: 'chemist', type: 'show', index: '07', kicker: 'YOU BE THE CHEMIST', side: 'left',
-    images: [], // add photos here once you have them: 'img/chemist-1.jpg', ...
+    images: [], // add photos here once you have them: '/img/chemist-1.jpg', ...
     video: '5x4H78lsdbE', // YouTube video id
-    videoThumb: 'img/you-be-the-chemist-logo.png',
+    videoThumb: '/img/you-be-the-chemist-logo.png',
     title: 'Washington State\nChampion.',
     body:
       "I won the You Be The Chemist Challenge at the state level. My project was on landslide prevention. It was the first time I really got into taking a science question and testing it myself instead of just answering it on paper.",

@@ -12,6 +12,28 @@ gsap.registerPlugin(ScrollTrigger)
 // Mutable store read by the R3F camera rig (avoids React re-renders per frame).
 export const scrollState = { progress: 0, y: 0, velocity: 0 }
 
+// The flight the plane is currently flying. Each route installs its own set of
+// keyframes through <Experience paths={...}>, so the same model and rig read as
+// a different flight per page. Passing nothing restores the homepage flight.
+let flight = { camera: cameraPath, plane: planePath }
+export function setFlightPaths(next) {
+  flight = {
+    camera: next?.camera?.length ? next.camera : cameraPath,
+    plane: next?.plane?.length ? next.plane : planePath,
+  }
+}
+
+// Lenis keeps its own target position, so a plain window.scrollTo on a route
+// change gets overwritten on the next frame. Route switches go through here.
+let lenisRef = null
+export function scrollToTop() {
+  scrollState.y = 0
+  scrollState.velocity = 0
+  scrollState.progress = 0
+  if (lenisRef) lenisRef.scrollTo(0, { immediate: true, force: true })
+  else window.scrollTo(0, 0)
+}
+
 export function initScroll() {
   // Always start at the top; don't let the browser restore mid-scroll.
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
@@ -34,8 +56,10 @@ export function initScroll() {
 
   gsap.ticker.add((time) => lenis.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
+  lenisRef = lenis
 
   return () => {
+    lenisRef = null
     lenis.destroy()
     gsap.ticker.remove(lenis.raf)
   }
@@ -51,7 +75,7 @@ const _look = new THREE.Vector3()
 const _a = new THREE.Vector3()
 const _b = new THREE.Vector3()
 export function sampleCamera(p) {
-  const path = cameraPath
+  const path = flight.camera
   let i = 0
   while (i < path.length - 1 && p > path[i + 1].at) i++
   const a = path[i]
@@ -69,7 +93,7 @@ const _pp = new THREE.Vector3()
 const _pa = new THREE.Vector3()
 const _pb = new THREE.Vector3()
 export function samplePlane(p) {
-  const path = planePath
+  const path = flight.plane
   let i = 0
   while (i < path.length - 1 && p > path[i + 1].at) i++
   const a = path[i]
@@ -84,7 +108,7 @@ export function samplePlane(p) {
 export function sceneIndexAt(p) {
   let nearest = 0
   let best = Infinity
-  planePath.forEach((k, i) => {
+  flight.plane.forEach((k, i) => {
     const d = Math.abs(k.at - p)
     if (d < best) {
       best = d

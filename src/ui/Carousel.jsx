@@ -66,7 +66,7 @@ export default function Carousel({ images = [], focus = [], video, videoThumb, a
             style={focus[i] ? { objectPosition: focus[i] } : undefined}
             onError={(e) => {
               e.currentTarget.onerror = null
-              e.currentTarget.src = 'img/ph.svg'
+              e.currentTarget.src = '/img/ph.svg'
             }}
           />
         )}

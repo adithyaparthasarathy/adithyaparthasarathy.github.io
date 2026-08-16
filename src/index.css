@@ -310,6 +310,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hud-brand { left: 22px; }
   .hud-meta { right: 22px; }
   .hud-meta .hud-mono:first-child { font-size: 0.58rem; }
+  /* The callsign and the readout meet in the middle at this width and overlap.
+     Drop the second line of each: the callsign and the coordinates carry the
+     information, the strap lines are decoration. */
+  .hud-reg, .hud-meta .dim { display: none; }
   .manifest__head, .manifest__row { grid-template-columns: 60px 1fr 56px; }
   .manifest__head span:nth-child(3), .manifest__row span:nth-child(3) { display: none; }
   .m-name { font-size: 1.15rem; }
