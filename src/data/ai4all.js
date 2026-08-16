@@ -75,8 +75,8 @@ export const gallery = {
 export const stats = [
   { n: '40', label: 'students in the program' },
   { n: '04', label: 'research cohorts' },
-  { n: '25K', label: 'articles cleaned + clustered' },
-  { n: '0.84', label: 'F1 on unseen sources' },
+  { n: '44.9K', label: 'articles in the corpus' },
+  { n: '0.944', label: 'F1 on the fake class' },
 ]
 
 export const days = [
@@ -194,7 +194,9 @@ export const days = [
       cite: 'My mentor, about four seconds after seeing a perfect score',
     },
     after: [
-      'He was right. The model had never been reading the articles at all. It had found a shortcut in how the data was formatted and was exploiting that, which makes a perfect score a failure of my pipeline rather than a success of the model. So I built an external test set: 2,500 fabricated articles from outlets the model had never seen, on topics missing from my training data, mixed in with real ones. Against that, my Naive Bayes classifier came back around 0.84 F1. That is a lower number, and it was worth far more to me than the one before it.',
+      'He was right, and the hack turned out to be proper nouns. Reuters copy and blog copy write about different people in different places, so a classifier can work out which pile an article came from by recognising the names in it, without reading a single thing about how the piece was put together. My model was identifying newsrooms. It was never reading writing.',
+      'The fix was to take the names away before the model ever saw them. I ran every article through named-entity recognition and swapped each person, organisation, place, date and money amount for a category tag, so a story about a finance minister became a story about [PERSON] at [ORG], quoted on [DATE]. What survives that is rhythm, punctuation and word choice, which is the thing I had wanted to measure from the beginning.',
+      'This corpus usually gets reported at around 99% accuracy. Masked, it came back at 94.2%, with 0.944 F1 on the fake class across 8,980 held-out articles. Losing five points felt bad for about an hour, and then it stopped feeling bad, because the first number was measuring my data and the second one was measuring my model.',
       'I asked what score I should be aiming for. The answer was that no such number exists on its own. A browser extension that shows a soft warning is advisory, and 0.7 might be plenty, because the cost of being wrong is somebody ignoring a banner. A system that feeds into a diagnosis carries a different cost and needs a different threshold. You choose the metric and the target once you understand what happens when the model is wrong, not before.',
     ],
   },
@@ -219,7 +221,7 @@ export const days = [
     artAlt: 'A tangled line gradually resolving into a straight path',
     body: [
       'Two full working days, and I want to describe them honestly, because this is what most of research turns out to be and none of it makes a highlight reel.',
-      'I traced back through my preprocessing until I found the place where information about the label was leaking into the features, and I took it out. I re-ran every model against the external test set so the numbers could finally be compared with each other. I rebuilt the LIAR component as a regression along the lines the mentors had suggested on Monday. Then I cut two pieces of the project I liked and could not defend in an eight-minute presentation, which was the least enjoyable decision of the week and probably the most valuable one.',
+      'I put the entity masking into the preprocessing properly, which meant running all 44,898 articles back through it and then retraining every model, because none of the old numbers could be compared with the new ones. I rebuilt the LIAR component as a regression along the lines the mentors had suggested on Monday. Then I cut two pieces of the project I liked and could not defend in an eight-minute presentation, which was the least enjoyable decision of the week and probably the most valuable one.',
       'None of that produces a sentence worth reading. All of it is why the result held up on Friday.',
     ],
   },
@@ -230,7 +232,8 @@ export const days = [
     art: '/img/ai4all/day-12.png',
     artAlt: 'A presentation screen showing a rising result in front of an audience',
     body: [
-      'Each cohort presented to Stanford faculty, to the mentors, and to each other. I walked through the fake news detector: cleaning roughly 25,000 articles, clustering them with TF-IDF and K-Means to work out what fabricated news is even about before trying to classify it, using log-odds to surface the vocabulary that separates the two classes, training Naive Bayes and Logistic Regression and comparing them against each other, then validating all of it on the external test set instead of on my own data. It scored 0.84 F1 on articles from sources it had never seen. The live demo ran, which I had not been taking for granted.',
+      'Each cohort presented to Stanford faculty, to the mentors, and to each other. I walked through the fake news detector: cleaning 44,898 articles, clustering them with TF-IDF and K-Means to work out what fabricated news is even about before trying to classify it, masking every named entity so the model could not win by recognising newsrooms, using log-odds to surface the vocabulary that actually separates the two classes, then training Multinomial Naive Bayes and Logistic Regression and comparing them. On 8,980 held-out articles it came back at 94.2% accuracy and 0.944 F1 on the fake class, against the roughly 99% this corpus hands you if you leave the names in. The live demo ran, which I had not been taking for granted.',
+      'I also showed the terms it leans on, because that is the part I trust most. Shocking, wake up, so-called, folks and disgusting push an article toward fake. According to, said in a, percent, officials and statement pull it toward real. Which is also the honest limit of the whole thing: a carefully written lie reads as real to this model, and a clumsy true story reads as fake. It scores register, never truth.',
       'Then we watched the other three cohorts. Robotics showed a working simulation of an arm that sorts objects. Computer Vision showed the satellite imagery work. Medical AI showed their adapted vision-language model. Two weeks earlier those three projects and mine could not have looked less alike, and by Friday all four presentations were making the same argument. There is a gap between a model that scores well and a model that works, and closing it honestly is the actual job.',
     ],
   },
@@ -239,7 +242,7 @@ export const days = [
 export const takeaways = [
   {
     title: 'Confidence is not evidence',
-    body: 'I watched a researcher show that leading models will describe and then diagnose a medical image nobody ever gave them. Four days later my own model handed me a perfect score by exploiting a formatting artefact. How certain a system sounds tells you nothing about whether it is right, so I now check the results I like best before I check the rest.',
+    body: 'I watched a researcher show that leading models will describe and then diagnose a medical image nobody ever gave them. Four days later my own model handed me a perfect score for recognising which newsroom an article came from. How certain a system sounds tells you nothing about whether it is right, so I now check the results I like best before I check the rest.',
   },
   {
     title: 'The model is rarely the hard part',
