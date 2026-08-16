@@ -17,30 +17,36 @@ them one at a time and nothing breaks.
 
 ## Status
 
+All eleven plates are in `public/img/ai4all/` and rendering. One has a defect.
+
 | File | On disk | Notes |
 | --- | --- | --- |
-| `day-01.png` | **yes** | verified, lettering clean |
-| `day-02.png` | **yes** | verified, lettering clean |
-| `day-03.png` | **yes** | verified, lettering clean |
-| `day-04.png` | **yes** | regenerated from the short prompt, lettering clean |
-| `day-05.png` | **yes** | verified, lettering clean |
-| `day-06.png` | no | blocked — quota |
-| `day-07.png` | no | blocked — quota |
-| `day-08.png` | no | blocked — quota |
-| `day-09.png` | no | blocked — quota |
-| `day-10.png` | no | blocked — quota |
-| `day-12.png` | no | blocked — quota |
-
-Five plates are in `public/img/ai4all/` and rendering. The remaining six stopped
-against the AI Studio free image quota ("Upgrade to unlock Nano Banana 2 Lite").
-Nothing is broken in the meantime: every missing file falls back to its
-typographic plate, so the page stays publishable at any point.
+| `day-01.png` | yes | lettering clean |
+| `day-02.png` | yes | lettering clean |
+| `day-03.png` | yes | lettering clean |
+| `day-04.png` | yes | lettering clean |
+| `day-05.png` | yes | lettering clean |
+| `day-06.png` | yes | lettering clean |
+| `day-07.png` | yes | **defect**: centre circle reads "GENERAL MODEL ISN'T ISN'T GOOD ENOUGH YET" |
+| `day-08.png` | yes | lettering clean, and the precision/recall brackets are on the correct axes |
+| `day-09.png` | yes | lettering clean |
+| `day-10.png` | yes | lettering clean |
+| `day-12.png` | yes | lettering clean |
 
 **The lettering problem is solved.** It was never the model, it was prompt
 length: Lite renders text correctly when a prompt asks for a few short phrases
 and names each one exactly. day-04 went from total garble to clean on the
-rewritten prompt with no model change. Use the blocks in
-`PROMPTS-READY-TO-PASTE.md` for the rest — they are already rewritten this way.
+rewritten prompt with no model change.
+
+**Geometry.** The plates render in a 4:3 box with `object-fit: cover`, so a
+source wider than 1.333 loses its left and right edges. day-07 arrived at
+969x634 (1.528) and would have had its NLP and ROBOTICS boxes clipped, so its
+height was padded to 727 on white rather than cropped. Pad any future plate the
+same way instead of letting the CSS crop it:
+
+```
+sips --padToHeightWidth <width*3/4> <width> --padColor FFFFFF in.jpeg --out out.jpeg
+```
 
 ---
 
